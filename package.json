@@ -2,7 +2,8 @@
 	"dependencies": {
 		"cors": "^2.8.5",
 		"express": "^5.1.0",
-		"hardhat": "^2.24.3"
+		"hardhat": "^2.24.3",
+		"tcp-port-used": "^1.0.2"
 	},
 	"scripts": {
 		"start": "node express.js"
