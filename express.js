@@ -51,7 +51,7 @@ function forwardTo(req) {
 
 app.post('/', async (req, res) => {
     try {
-        if (req.body.method === "eth_sendTransaction") {
+        if (req.body.method === "eth_sendTransaction" || req.body.method === "hardhat_setBalance") {
             const fileHandle = await fsPromises.open("transactions.jsonl", "a");
             fileHandle.writeFile(JSON.stringify(req.body) + "\n");
             fileHandle.close();
