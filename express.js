@@ -67,18 +67,20 @@ app.post('/', async (req, res) => {
 });
 
 
-if (fs.existsSync('transactions.jsonl')) {
-    const data = fs.readFileSync('transactions.jsonl', 'utf8');
-    const previousTransactions = data.split("\n");
-
-    // -1 cuz the last one is empty && async wrapper
-    (async () => {
-        for (let i = 0; i < previousTransactions.length - 1; i++) {
-            const req = { body: previousTransactions[i] };
-            await forwardTo(req);
-        }
-    })();
+if (!fs.existsSync('transactions.jsonl')) {
+    fs.writeFileSync('transactions.jsonl', '');
 }
+
+const data = fs.readFileSync('transactions.jsonl', 'utf8');
+const previousTransactions = data.split("\n");
+
+// -1 cuz the last one is empty && async wrapper
+(async () => {
+    for (let i = 0; i < previousTransactions.length - 1; i++) {
+        const req = { body: previousTransactions[i] };
+        await forwardTo(req);
+    }
+})();
 
 app.listen(port, () => {
     console.log(`Proxy server listening on port ${port}`);
