@@ -5,6 +5,7 @@ const cors = require('cors');
 const fsPromises = require('node:fs/promises');
 const app = express();
 const port = 8545;
+const filePath = './data/transactions.jsonl'
 
 app.use(express.json());
 app.use(cors({
@@ -52,7 +53,7 @@ function forwardTo(req) {
 app.post('/', async (req, res) => {
     try {
         if (req.body.method === "eth_sendTransaction" || req.body.method === "hardhat_setBalance") {
-            const fileHandle = await fsPromises.open("transactions.jsonl", "a");
+            const fileHandle = await fsPromises.open(filePath, "a");
             fileHandle.writeFile(JSON.stringify(req.body) + "\n");
             fileHandle.close();
         }
@@ -67,11 +68,11 @@ app.post('/', async (req, res) => {
 });
 
 
-if (!fs.existsSync('transactions.jsonl')) {
-    fs.writeFileSync('transactions.jsonl', '');
+if (!fs.existsSync(filePath)) {
+    fs.writeFileSync(filePath, '');
 }
 
-const data = fs.readFileSync('transactions.jsonl', 'utf8');
+const data = fs.readFileSync(filePath, 'utf8');
 const previousTransactions = data.split("\n");
 
 // -1 cuz the last one is empty && async wrapper
