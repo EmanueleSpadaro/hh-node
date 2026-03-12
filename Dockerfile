@@ -1,6 +1,7 @@
 FROM node:lts-alpine
 
 WORKDIR /app
+RUN mkdir data
 
 COPY "./hardhat.config.js" "."
 COPY "./package.json" "."
