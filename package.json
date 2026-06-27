@@ -1,11 +1,14 @@
 {
-	"dependencies": {
-		"cors": "^2.8.5",
-		"express": "^5.2.1",
-		"hardhat": "^2.28.3",
-		"tcp-port-used": "^1.0.2"
-	},
-	"scripts": {
-		"start": "node express.js"
-	}
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "hardhat": "^2.28.3",
+    "tcp-port-used": "^1.0.2"
+  },
+  "scripts": {
+    "start": "node express.js"
+  },
+  "devDependencies": {
+    "ethers-multicall-utils": "^2.1.4"
+  }
 }
